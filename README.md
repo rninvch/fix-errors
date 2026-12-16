@@ -12,8 +12,12 @@ Invoke-WebRequest -Uri "https://dot.net/v1/dotnet-install.ps1" -OutFile "$env:TE
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Invoke-WebRequest -Uri 'https://dot.net/v1/dotnet-install.ps1' -OutFile '%TEMP%\dotnet-install.ps1'; '%TEMP%\dotnet-install.ps1' -Channel LTS"
 
 # download
-powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Temp\dotnet-install.ps1" -Channel LTS
+New-Item -ItemType Directory -Force -Path "C:\Temp"
+Invoke-WebRequest -Uri "https://dot.net/v1/dotnet-install.ps1" -OutFile "C:\Temp\dotnet-install.ps1"
 
+
+
+C:\Temp\dotnet-install.ps1 -Channel LTS
 
 
 # ps1
