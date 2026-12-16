@@ -9,6 +9,11 @@ Invoke-WebRequest -Uri "https://dot.net/v1/dotnet-install.ps1" -OutFile "$env:TE
 # fix2
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Invoke-WebRequest -Uri 'https://dot.net/v1/dotnet-install.ps1' -OutFile '$env:TEMP\dotnet-install.ps1'; & '$env:TEMP\dotnet-install.ps1' -Channel LTS"
 
+# download
+powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Temp\dotnet-install.ps1" -Channel LTS
+
+
+
 # ps1
 $settingsPath = "$env:APPDATA\Code\User\settings.json"
 $dotnetExe = "$env:LOCALAPPDATA\Microsoft\dotnet\dotnet.exe"
