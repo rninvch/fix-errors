@@ -13,6 +13,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "Invoke-WebRequest -Uri '
 
 powershell -NoProfile -Command "[Environment]::SetEnvironmentVariable('DOTNET_ROOT', '%LocalAppData%\Microsoft\dotnet', 'User'); $p = [Environment]::GetEnvironmentVariable('Path', 'User'); if ($p -notlike '*Microsoft\dotnet*') { [Environment]::SetEnvironmentVariable('Path', '%LocalAppData%\Microsoft\dotnet;' + $p, 'User') }"
 
+# alt 
+setx DOTNET_ROOT "%LocalAppData%\Microsoft\dotnet"
+setx PATH "%LocalAppData%\Microsoft\dotnet;%PATH%"
+
 dotnet --info
 
 # download
