@@ -2,6 +2,7 @@
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 # fix
+Set-ExecutionPolicy Bypass -Scope Process -Force
 Invoke-WebRequest -Uri "https://dot.net/v1/dotnet-install.ps1" -OutFile "$env:TEMP\dotnet-install.ps1"
 & "$env:TEMP\dotnet-install.ps1" -Channel LTS
 
