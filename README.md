@@ -11,6 +11,10 @@ Invoke-WebRequest -Uri "https://dot.net/v1/dotnet-install.ps1" -OutFile "$env:TE
 # fix2
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Invoke-WebRequest -Uri 'https://dot.net/v1/dotnet-install.ps1' -OutFile '%TEMP%\dotnet-install.ps1'; '%TEMP%\dotnet-install.ps1' -Channel LTS"
 
+powershell -NoProfile -Command "[Environment]::SetEnvironmentVariable('DOTNET_ROOT', \"$env:LocalAppData\Microsoft\dotnet\", 'User'); $p = [Environment]::GetEnvironmentVariable('Path', 'User'); if ($p -notlike '*Microsoft\dotnet*') { [Environment]::SetEnvironmentVariable('Path', \"$env:LocalAppData\Microsoft\dotnet;$p\", 'User') }"
+
+
+
 # download
 New-Item -ItemType Directory -Force -Path "C:\Temp"
 Invoke-WebRequest -Uri "https://dot.net/v1/dotnet-install.ps1" -OutFile "C:\Temp\dotnet-install.ps1"
