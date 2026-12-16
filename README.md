@@ -1,0 +1,24 @@
+# success
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+# fix
+Invoke-WebRequest -Uri "https://dot.net/v1/dotnet-install.ps1" -OutFile "$env:TEMP\dotnet-install.ps1"
+& "$env:TEMP\dotnet-install.ps1" -Channel LTS
+
+
+# ps1
+$settingsPath = "$env:APPDATA\Code\User\settings.json"
+$dotnetExe = "$env:LOCALAPPDATA\Microsoft\dotnet\dotnet.exe"
+
+if (Test-Path $dotnetExe) {
+    $json = if (Test-Path $settingsPath) { Get-Content $settingsPath -Raw | ConvertFrom-Json } else { [PSCustomObject]@{} }
+    $paths = @(
+        @{ extensionId = "ms-dotnettools.csharp"; path = $dotnetExe },
+        @{ extensionId = "ms-dotnettools.csdevkit"; path = $dotnetExe }
+    )
+    $json | Add-Member -NotePropertyName "dotnetAcquisitionExtension.existingDotnetPath" -NotePropertyValue $paths -Force
+    $json | ConvertTo-Json -Depth 5 | Set-Content $settingsPath -Encoding UTF8
+    Write-Host "Готово! Перезапустите VS Code."
+} else {
+    Write-Host "Файл dotnet.exe не найден по пути $dotnetExe"
+}
