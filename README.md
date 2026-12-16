@@ -1,6 +1,8 @@
 # success
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
+Set-ExecutionPolicy Bypass -Scope Process -Force
+
 # fix
 Set-ExecutionPolicy Bypass -Scope Process -Force
 Invoke-WebRequest -Uri "https://dot.net/v1/dotnet-install.ps1" -OutFile "$env:TEMP\dotnet-install.ps1"
